@@ -1,0 +1,63 @@
+[project]
+name = "52-weeks-of-ml"
+version = "0.1.0"
+description = "A year-long hands-on AI/ML roadmap with weekly projects"
+readme = "52-weeks-of-ai-ml-roadmap.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Your Name" }]
+
+dependencies = [
+  # Core data science
+  "pandas",
+  "numpy",
+  "scikit-learn",
+  "joblib",
+  "matplotlib",
+  "seaborn",
+
+  # Imbalanced + tabular boosting
+  "imbalanced-learn",
+  "xgboost",
+  "lightgbm",
+  "catboost",
+
+  # Time series
+  "statsmodels",
+  "prophet",
+
+  # Computer vision and DL
+  "torch",          # CPU wheel by default
+  "torchvision",
+  "tensorflow>=2.16.1",
+  "albumentations",
+  "opencv-python-headless",
+
+  # Experiment tracking
+  "mlflow",
+  "wandb",
+
+  # Notebooks
+  "jupyterlab",
+  "ipykernel"
+]
+
+[dependency-groups]
+dev = [
+  "pytest",
+  "ruff",
+  "black",
+  "mypy",
+  "pre-commit"
+]
+
+[tool.uv]
+default-groups = ["dev"]
+environments = ["sys_platform == 'linux' and platform_machine == 'aarch64'"]
+#project-environment = ".venv"
+
+[tool.ruff]
+line-length = 100
+
+[tool.black]
+line-length = 100

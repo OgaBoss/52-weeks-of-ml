@@ -1,0 +1,36 @@
+{
+  "name": "52-weeks-of-ml",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "runArgs": [
+    "--name", "52-weeks-of-ml-container"
+  ],
+  "workspaceFolder": "/workspaces/52-weeks-of-ml",
+  "remoteUser": "root",
+  "postCreateCommand": "",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": ".venv/bin/python",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter"
+      ]
+    }
+  },
+  "containerEnv": {
+     "UV_PROJECT_ENVIRONMENT": "/workspaces/52-weeks-of-ml/.venv"
+  },
+   "mounts": [
+    "source=project-venv,target=/workspaces/52-weeks-of-ml/.venv,type=volume",
+    "source=uv-cache,target=/root/.cache/uv,type=volume"
+  ],
+  "portsAttributes": {
+    "8888": { "label": "JupyterLab" }
+  },
+  "forwardPorts": [8888]
+}
